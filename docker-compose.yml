@@ -1,0 +1,16 @@
+# Локальный PostgreSQL для разработки (Neon/Supabase/Railway — на проде по ТЗ)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: manicure-postgres
+    environment:
+      POSTGRES_USER: manicure
+      POSTGRES_PASSWORD: manicure
+      POSTGRES_DB: manicure
+    ports:
+      - '5432:5432'
+    volumes:
+      - manicure_pgdata:/var/lib/postgresql/data
+
+volumes:
+  manicure_pgdata:
